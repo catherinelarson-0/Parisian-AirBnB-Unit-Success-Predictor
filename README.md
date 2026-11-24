@@ -1,5 +1,5 @@
 # Parisian-AirBnB-Unit-Success-Predictor
-This project is a final project for DSC 599: Data Science Senior Capstone, at Creighton University. The desired goal is to create a reliable and accurate model utilizing open-source data from historic AirBnB units in Paris that predicts the success of a unit listing, as well as projects its price. In completing this project, I hope to assist entrepreneurs in time and fund investment decisions by offering this comprehensively, freely-available risk assessment model.
+This project is a final project for DSC 599: Data Science Senior Capstone, at Creighton University. The desired goal is to create a reliable and accurate model utilizing open-source data from historic AirBnB units in Paris that predicts the monthly revenue of a unit listing, as well as projects its profitability. In completing this project, I hope to assist entrepreneurs in time and fund investment decisions by offering this comprehensively, freely-available risk assessment model.
 
 ---
 ## 📊 Dataset
