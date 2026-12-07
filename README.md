@@ -15,6 +15,16 @@ The model-code folder contains the code necessary to run each of the models and 
 
 The Updated_AirBnB_Project-2 file contains the models that consider all listings, whether inactive or active. The Updated_AirBnB_Project_Without_Unavailable_Listings contains each of the models from the first file, but also includes models that only consider active listings. Note that the final model deployed is within this file.
 
+The Deployment script contains the code utilized to deploy the model on HuggingFace.
+
+---
+
+## 🇫🇷 How to Use
+
+Access the HuggingFace link [here](https://huggingface.co/spaces/catherinelarson/paris-airbnb-revenue-predictor), and you will be able to utilize the deployed model. 
+
+ACCURACY DISCLAIMER: This model is a model and cannot replace human judgement. It can produce inaccuracies. Do not use this model as the sole method for risk analysis.
+
 ---
 
 ## 👩‍💻 Team Members
