@@ -15,7 +15,7 @@ The [model-code folder](https://github.com/catherinelarson-0/Parisian-AirBnB-Uni
 
 The Updated_AirBnB_Project-2 file, which is linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/blob/main/model-code/Updated_AirBnB_Project-2.ipynb), contains the models that consider all listings, whether inactive or active. The Updated_AirBnB_Project_Without_Unavailable_Listings, which is linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/blob/main/model-code/Updated_AirBnB_Project_Without_Unavailable_Listings.ipynb) contains each of the models from the first file, but also includes models that only consider active listings. Note that the final model deployed is within this file.
 
-The Deployment script contains the code utilized to deploy the model on HuggingFace. It can be found within the [deployment-code directory](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/tree/main/deployment-code)
+The Deployment script contains the code utilized to deploy the model on HuggingFace. It can be found within the [deployment-code directory](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/tree/main/deployment-code).
 
 ---
 
@@ -24,6 +24,30 @@ The Deployment script contains the code utilized to deploy the model on HuggingF
 Access the HuggingFace link [here](https://huggingface.co/spaces/catherinelarson/paris-airbnb-revenue-predictor), and you will be able to utilize the deployed model. 
 
 ACCURACY DISCLAIMER: This model is a model and cannot replace human judgement. It can produce inaccuracies. Do not use this model as the sole method for risk analysis.
+
+### Running Code Locally
+
+If you would like to run the Colab notebooks and obtain results, you must first clean the data utilizing R. To do so:
+
+1. First, download both datasets from the Kaggle link [here](https://www.kaggle.com/datasets/jasonairroi/airbnb-short-term-rental-data-paris/data?select=listings_monthly.csv). Ensure that you download the CSV file format! The only two files to download are `listings_monthly.csv` and `past_rates.csv`
+2. Next, download both notebook files within the model-code folder, linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/tree/main/model-code).
+3. Next, upload the datasets to your R environment, as named.
+4. Next, download the ParisianAirBnB.qmd file, linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/blob/main/dataset-cleaning-and-join/ParisianAirBnB.qmd).
+5. Create a safe directory on your computer for the project, and ensure it is in a location that is easy to find.
+6. Change "your-file-path-to-listings-monthly" in line 26 to the file path to your project directory. It will end with "/listings_monthly.csv"
+7. Change "your-file-path-to-past-rates" in Line 36 to the file path to your project directory. It will end with "/monthly_paris.csv"
+8. Run all cells within the R script.
+9. Export the newly-joined dataset by running the following commands in the R terminal:
+   
+```
+library(readr)
+write_csv(new_paris, "new_paris.csv")
+```
+After exporting the newly-joined dataset:
+
+1. Upload the notebooks to Google Colab by visiting the [website](https://colab.research.google.com) and click "Upload Notebook." Select the desired notebook from your local Downloads folder.
+2. Next, within your runtime session, upload the `new_paris.csv` file to Google Colab's folder structure. Both notebooks are compatible with this file. You will need to upload the dataset each time a new runtime session begins.
+3. Run the code in Google Colab in order!
 
 ---
 
