@@ -1,0 +1,147 @@
+---
+title: "Parisian AirBnB"
+author: "Catherine Larson"
+format: html
+editor: visual
+---
+
+```{r}
+install.packages("data.table")
+library(data.table)
+```
+
+```{r}
+library(dplyr)
+```
+
+```{r}
+library(stringr)
+```
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+monthly_paris <- fread("your-file-path-to-listings-monthly")
+```
+
+```{r}
+
+head(monthly_paris)
+
+```
+
+```{r}
+past_rates_paris <- fread("your-file-path-to-past-rates")
+```
+
+```{r}
+length(unique(monthly_paris$listing_id))
+n_distinct(monthly_paris$listing_id)
+```
+
+```{r}
+n_distinct(past_rates_paris$listing_id)
+```
+
+```{r}
+
+monthly_paris <- monthly_paris%>% mutate(year = str_sub(month_date, start = 1, end = 4))
+```
+
+```{r}
+past_rates_paris <- past_rates_paris %>% mutate(year = str_sub(month_date, start = 1, end = 4))
+```
+
+```{r}
+library(ggplot2)
+```
+
+```{r}
+unique(monthly_paris$neighborhood)
+```
+
+```{r}
+monthly_paris <- monthly_paris%>% mutate(
+  numeric_arrondissement = case_when(
+    neighborhood == "Quartier Saint-Georges" ~ 21,
+    neighborhood == "Quartier de la Chaussée-d'Antin" ~ 22,
+    neighborhood == "Quartier de Grenelle" ~ 23,
+    .default = parse_number(neighborhood)
+  ))
+    
+```
+
+```{r}
+sum(is.na(monthly_paris$numeric_arrondissement))
+sum(is.na(monthly_paris$neighborhood))
+sum(monthly_paris$neighborhood=="")
+```
+
+```{r}
+
+ggplot(data = monthly_paris, aes(x=year))+
+  geom_bar()+
+  labs(title = "Monthly Rates Year Distribution")
+
+
+ggplot(data = past_rates_paris, aes(x=year))+
+  geom_bar()+
+  labs(title = "Past Rates Year Distribution")
+```
+
+```{r}
+sum(is.na(monthly_paris$star_rating))
+```
+
+```{r}
+unique(past_rates_paris$neighborhood)
+```
+
+```{r}
+sum(is.na(past_rates_paris$numeric_arrondissement))
+sum(is.na(past_rates_paris$neighborhood))
+sum(past_rates_paris$neighborhood=="")
+```
+
+```{r}
+past_rates_paris <- past_rates_paris%>% mutate(
+  numeric_arrondissement = case_when(
+    neighborhood == "Quartier Saint-Georges" ~ 21,
+    neighborhood == "Quartier de la Chaussée-d'Antin" ~ 22,
+    neighborhood == "Quartier de Grenelle" ~ 23,
+    .default = parse_number(neighborhood)
+  ))
+```
+
+```{r}
+primary_keys <- c("listing_id", "month_date")
+
+unique_cols_monthly_paris <- setdiff(names(monthly_paris), names(past_rates_paris))
+
+new_paris <- past_rates_paris %>%
+  left_join(monthly_paris %>% select(all_of(c(primary_keys, unique_cols_monthly_paris))), by = primary_keys)
+```
+
+```{r}
+head(new_paris)
+```
+
+```{r}
+head(monthly_paris)
+```
+
+```{r}
+head(past_rates_paris)
+```
+
+```{r}
+sum(is.na(new_paris$baths))
+sum(is.na(new_paris$beds))
+sum(is.na(monthly_paris$beds))
+```
+
+```{r}
+write.csv(new_paris, "new_paris.csv", row.names=FALSE)
+```
