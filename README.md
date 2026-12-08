@@ -6,16 +6,16 @@ This project is a final project for DSC 599: Data Science Senior Capstone, at Cr
 
 ### Dataset Source: [Link to Dataset](https://www.kaggle.com/datasets/jasonairroi/airbnb-short-term-rental-data-paris/data?select=listings_monthly.csv)
 
-The data was uploaded by Jason_AIRROI. It is publicly available through an [API](https://www.airroi.com/api). The data contains entries from the years 2021-2026, and there are two separate datasets. The most comprehensive dataset contains data describing historical unit offerings for Parisian AirBnB listings. The second dataset contains recent data that is in an easily-accessible and loadable format, with fewer entries.
+The data was uploaded by Jason_AIRROI. It is publicly available through an [API](https://www.airroi.com/api). The data contains entries from the years 2021-2026, and there are two separate datasets. The most comprehensive dataset contains data describing historical unit offerings for Parisian AirBnB listings. The second dataset contains recent data that is in an easily-accessible and loadable format, with fewer entries. The dataset cannot be uploaded to GitHub due to file size constraints; however, the CSV file is publicly-downloadable through Kaggle.
 
 ---
 ## 💡 File Structure
 
-The model-code folder contains the code necessary to run each of the models and gain comparable results. Each cell must be run in order and the dataset must be uploaded utilizing Google Colab's file tree. After that, all code should run, so long each cell is run in order!
+The [model-code folder](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/tree/main/model-code) contains the code necessary to run each of the models and gain comparable results. Each cell must be run in order and the dataset must be uploaded utilizing Google Colab's file tree. After that, all code should run, so long each cell is run in order!
 
-The Updated_AirBnB_Project-2 file contains the models that consider all listings, whether inactive or active. The Updated_AirBnB_Project_Without_Unavailable_Listings contains each of the models from the first file, but also includes models that only consider active listings. Note that the final model deployed is within this file.
+The Updated_AirBnB_Project-2 file, which is linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/blob/main/model-code/Updated_AirBnB_Project-2.ipynb), contains the models that consider all listings, whether inactive or active. The Updated_AirBnB_Project_Without_Unavailable_Listings, which is linked [here](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/blob/main/model-code/Updated_AirBnB_Project_Without_Unavailable_Listings.ipynb) contains each of the models from the first file, but also includes models that only consider active listings. Note that the final model deployed is within this file.
 
-The Deployment script contains the code utilized to deploy the model on HuggingFace.
+The Deployment script contains the code utilized to deploy the model on HuggingFace. It can be found within the [deployment-code directory](https://github.com/catherinelarson-0/Parisian-AirBnB-Unit-Success-Predictor/tree/main/deployment-code)
 
 ---
 
